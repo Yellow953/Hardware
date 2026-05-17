@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Data\StoreData;
+use App\Models\Product;
 use Illuminate\Database\Seeder;
 
 class ProductSeeder extends Seeder
@@ -12,6 +13,23 @@ class ProductSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $products = StoreData::products();
+
+        foreach ($products as $p) {
+            Product::updateOrCreate(['id' => $p['id']], [
+                'cat' => $p['cat'],
+                'name' => $p['name'],
+                'price' => $p['price'],
+                'was' => $p['was'] ?? null,
+                'rating' => $p['rating'],
+                'reviews' => $p['reviews'],
+                'tag' => $p['tag'] ?? null,
+                'desc' => $p['desc'] ?? null,
+                'stock' => $p['stock'],
+                'colors' => $p['colors'] ?? [],
+                'images' => $p['images'] ?? [],
+                'active' => true,
+            ]);
+        }
     }
 }
